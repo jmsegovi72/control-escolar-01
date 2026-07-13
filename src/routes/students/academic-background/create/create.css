@@ -1,0 +1,170 @@
+.create-academic-background-page {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  background: var(--color-bg);
+}
+
+.create-academic-background-page__content {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+  box-sizing: border-box;
+}
+
+.create-academic-background-card,
+.create-academic-background-page__content > .create-result {
+  width: min(100%, var(--layout-form-max-width));
+}
+
+.create-academic-background-layout,
+.create-academic-background-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.create-academic-background-card > .ui-toast,
+.create-academic-background-layout > .ui-toast {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-academic-background-level-choice .ui-choice-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.create-academic-background-level-choice .ui-choice {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-width: var(--border-width-2);
+  border-radius: var(--radius-3);
+  background: var(--color-surface);
+}
+
+.create-academic-background-level-choice .ui-choice__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.create-academic-background-level-choice .ui-choice__label::before {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--radius-full);
+  content: "";
+}
+
+.create-academic-background-level-choice .ui-choice__description {
+  margin-inline-start: calc(var(--space-4) + var(--space-2));
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-base);
+}
+
+.create-academic-background-level-choice .ui-choice[data-selected="true"] {
+  background: var(--color-primary-soft);
+  box-shadow: none;
+}
+
+.create-academic-background-level-choice
+  .ui-choice[data-selected="true"]
+  .ui-choice__label::before {
+  border-color: var(--color-primary);
+  background: radial-gradient(
+    circle,
+    var(--color-primary) 0,
+    var(--color-primary) 35%,
+    transparent 42%
+  );
+}
+
+.create-academic-background-level-choice
+  .ui-choice[data-selected="true"]
+  .ui-choice__label {
+  color: var(--color-primary);
+}
+
+.create-academic-background-level-choice
+  .ui-choice[data-selected="true"]
+  .ui-choice__description {
+  color: var(--color-primary);
+}
+
+.create-academic-background-panel-icon {
+  display: grid;
+  width: var(--avatar-size-md);
+  height: var(--avatar-size-md);
+  min-width: var(--avatar-size-md);
+  place-items: center;
+  border-radius: var(--radius-3);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.create-academic-background-student-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-2) solid var(--color-primary);
+  border-radius: var(--radius-4);
+  background: var(--color-primary-soft);
+}
+
+.create-academic-background-student-card__info {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.create-academic-background-student-card__info strong {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-academic-background-student-card__info span {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-academic-background-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .create-academic-background-page__content {
+    padding: var(--space-5) var(--space-4)
+      calc(var(--space-12) + var(--space-1));
+  }
+
+  .create-academic-background-student-card {
+    grid-template-columns: 1fr;
+  }
+
+  .create-academic-background-student-card .ui-button {
+    justify-self: end;
+  }
+
+  .create-academic-background-level-choice .ui-choice-group {
+    grid-template-columns: 1fr;
+  }
+}

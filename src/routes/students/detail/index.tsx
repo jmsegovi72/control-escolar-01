@@ -190,6 +190,11 @@ export default component$(() => {
     }
   });
 
+  const goBack$ = $(async () => {
+    const previousPath = studentsWorkflow.pop();
+    await nav(previousPath ?? returnPath.value);
+  });
+
   const currentStudent = student.value;
 
   return (
@@ -202,11 +207,7 @@ export default component$(() => {
       accessDeniedDescription={m.accessDenied}
       fullWidth
     >
-      <ActionHeader
-        q:slot="hub-header"
-        title={m.title}
-        onBack$={async () => await nav(returnPath.value)}
-      />
+      <ActionHeader q:slot="hub-header" title={m.title} onBack$={goBack$} />
 
       <div class="student-detail-page">
         <div class="student-detail__content">
@@ -498,9 +499,14 @@ export default component$(() => {
               <div class="student-detail__actions">
                 <Button
                   iconLeft="edit"
-                  onClick$={async () =>
-                    await nav(`${ROUTES.STUDENTS_EDIT}?id=${currentStudent.id}`)
-                  }
+                  onClick$={async () => {
+                    studentsWorkflow.push(
+                      location.url.pathname + location.url.search,
+                    );
+                    await nav(
+                      `${ROUTES.STUDENTS_EDIT}?id=${currentStudent.id}`,
+                    );
+                  }}
                 >
                   {m.actionEdit}
                 </Button>

@@ -6,7 +6,7 @@ import {
   useVisibleTask$,
 } from '@builder.io/qwik';
 import type { DocumentHead } from '@builder.io/qwik-city';
-import { useNavigate } from '@builder.io/qwik-city';
+import { useLocation, useNavigate } from '@builder.io/qwik-city';
 
 import { AuthenticatedShell } from '~/components/layout/AuthenticatedShell/AuthenticatedShell';
 import { appConfig } from '~/config/app.config';
@@ -110,6 +110,7 @@ const statusToneFromKey = (statusKey?: string | null) => {
 
 export default component$(() => {
   const nav = useNavigate();
+  const location = useLocation();
 
   const states = useSignal<State[]>([]);
   const resultStates = useSignal<State[]>([]);
@@ -833,6 +834,7 @@ export default component$(() => {
       icon: 'view',
       onClick$: $(async (row) => {
         await saveWorkContext$(row);
+        studentsWorkflow.push(location.url.pathname + location.url.search);
         await nav(`${ROUTES.STUDENTS_DETAIL}?id=${row.id}`);
       }),
     },
@@ -843,6 +845,9 @@ export default component$(() => {
             icon: 'edit',
             onClick$: $(async (row) => {
               await saveWorkContext$(row);
+              studentsWorkflow.push(
+                location.url.pathname + location.url.search,
+              );
               await nav(`${ROUTES.STUDENTS_EDIT}?id=${row.id}`);
             }),
           },
@@ -863,14 +868,7 @@ export default component$(() => {
       <ActionHeader
         q:slot="hub-header"
         title={m.title}
-        onBack$={$(() => {
-          if (window.history.length > 1) {
-            window.history.back();
-            return;
-          }
-
-          void nav(ROUTES.STUDENTS);
-        })}
+        onBack$={async () => await nav(ROUTES.STUDENTS)}
       />
 
       <div class="students-search-page">

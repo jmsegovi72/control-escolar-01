@@ -254,6 +254,13 @@ export const catalogService = {
     ]);
   },
 
+  async getProfessionalDegrees(): Promise<NamedCatalogItem[]> {
+    const response = await apiClient.get<ApiResponse<CatalogApiItem[]>>(
+      '/professional-degrees',
+    );
+    return normalizeNamedCatalogItems(response.data.data);
+  },
+
   async getSchoolYears(): Promise<NamedCatalogItem[]> {
     const response = await apiClient.get<ApiResponse<any[]>>('/school-years');
     return mapNamedCatalogItems(response.data.data, [

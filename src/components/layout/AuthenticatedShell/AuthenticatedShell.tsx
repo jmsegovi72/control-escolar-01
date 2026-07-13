@@ -290,27 +290,33 @@ export const AuthenticatedShell = component$<AuthenticatedShellProps>(
           activeItem={
             location.url.pathname.startsWith('/users')
               ? 'users'
-              : location.url.pathname.startsWith('/students/create')
-                ? 'students-create'
-                : location.url.pathname.startsWith('/students/search')
-                  ? 'students-search'
-                  : location.url.pathname.startsWith('/students')
-                    ? 'students-management'
-                    : location.url.pathname.startsWith('/persons/documents')
-                      ? 'persons-documents'
-                      : location.url.pathname.startsWith(
-                            '/persons/emergency-contacts',
-                          )
-                        ? 'persons-emergency'
-                        : location.url.pathname.startsWith('/persons/addresses')
-                          ? 'persons-addresses'
+              : location.url.pathname.startsWith(
+                    ROUTES.STUDENTS_ACADEMIC_BACKGROUND,
+                  )
+                ? 'students-academic-background'
+                : location.url.pathname.startsWith('/students/create')
+                  ? 'students-create'
+                  : location.url.pathname.startsWith('/students/search')
+                    ? 'students-search'
+                    : location.url.pathname.startsWith('/students')
+                      ? 'students-management'
+                      : location.url.pathname.startsWith('/persons/documents')
+                        ? 'persons-documents'
+                        : location.url.pathname.startsWith(
+                              '/persons/emergency-contacts',
+                            )
+                          ? 'persons-emergency'
                           : location.url.pathname.startsWith(
-                                '/persons/demographics',
+                                '/persons/addresses',
                               )
-                            ? 'persons-demographics'
-                            : location.url.pathname.startsWith('/persons')
-                              ? 'persons-management'
-                              : 'dashboard'
+                            ? 'persons-addresses'
+                            : location.url.pathname.startsWith(
+                                  '/persons/demographics',
+                                )
+                              ? 'persons-demographics'
+                              : location.url.pathname.startsWith('/persons')
+                                ? 'persons-management'
+                                : 'dashboard'
           }
           openItems={openItems.value}
           collapsed={sidebarCollapsed}

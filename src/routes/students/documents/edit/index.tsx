@@ -41,6 +41,7 @@ import {
 import { EditResult, EditResultRow } from '~/ui/composed/EditResult';
 import { AppIcon } from '~/ui/icons';
 import { normalizeError } from '~/utils/api-error';
+import { documentsWorkflow } from '~/utils/documents-workflow';
 import './edit.css';
 
 const m = messages.students.documentsEdit;
@@ -346,6 +347,17 @@ export default component$(() => {
     }
   });
 
+  const goBack$ = $(async () => {
+    const previousPath = documentsWorkflow.pop();
+
+    if (previousPath) {
+      await nav(previousPath);
+      return;
+    }
+
+    await nav(ROUTES.PERSONS_DOCUMENTS);
+  });
+
   useTask$(async ({ track }) => {
     const query = track(() => studentQuery.value.trim());
 
@@ -519,11 +531,7 @@ export default component$(() => {
       accessDeniedDescription={m.accessDenied}
       fullWidth
     >
-      <ActionHeader
-        q:slot="hub-header"
-        title={m.title}
-        onBack$={async () => await nav(ROUTES.PERSONS_DOCUMENTS)}
-      />
+      <ActionHeader q:slot="hub-header" title={m.title} onBack$={goBack$} />
 
       <div class="document-edit-page">
         <div class="document-edit-page__content">

@@ -422,7 +422,8 @@ export default component$(() => {
   });
 
   const goBack$ = $(async () => {
-    await nav(returnPath.value);
+    const previousPath = studentsWorkflow.pop();
+    await nav(previousPath ?? returnPath.value);
   });
 
   const saveChanges$ = $(async () => {

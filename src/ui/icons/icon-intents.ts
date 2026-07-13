@@ -10,6 +10,7 @@ export type IconIntent =
   | 'close'
   | 'dashboard'
   | 'delete'
+  | 'document'
   | 'download'
   | 'edit'
   | 'empty'

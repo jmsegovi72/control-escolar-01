@@ -33,7 +33,7 @@ const primaryActions = [
     icon: 'view' as const,
     tone: 'warning' as const,
     badge: m.primaryActions.detail.badge,
-    disabled: true,
+    disabled: false,
   },
 ];
 
@@ -56,7 +56,7 @@ const operationalActions = [
     icon: 'list' as const,
     tone: 'violet' as const,
     badge: m.operationalActions.list.badge,
-    disabled: true,
+    disabled: false,
   },
   {
     id: 'file',
@@ -66,7 +66,7 @@ const operationalActions = [
     icon: 'download' as const,
     tone: 'slate' as const,
     badge: m.operationalActions.file.badge,
-    disabled: true,
+    disabled: false,
   },
   {
     id: 'edit',

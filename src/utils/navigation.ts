@@ -123,6 +123,13 @@ export const createNavigation = (
               href: ROUTES.STUDENTS_CREATE,
               disabled: false,
             },
+            {
+              id: 'students-academic-background',
+              label: messages.layout.shell.nav.studentsAcademicBackground,
+              icon: 'school',
+              href: ROUTES.STUDENTS_ACADEMIC_BACKGROUND,
+              disabled: false,
+            },
           ],
         },
         {

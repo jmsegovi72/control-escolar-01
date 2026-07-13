@@ -3,6 +3,7 @@ import type {
   BulkUploadDocumentsDto,
   BulkUploadDocumentsResult,
   DocumentDetail,
+  DocumentFilePayload,
   DocumentType,
   PersonDocumentListItem,
   UpdateDocumentMetadataDto,
@@ -11,6 +12,25 @@ import type {
   UploadPersonDocumentDto,
 } from '~/types/document.types';
 import { apiClient } from '../api.client';
+
+const getFileNameFromDisposition = (
+  disposition?: string,
+  fallback = 'documento',
+): string => {
+  if (!disposition) return fallback;
+
+  const utf8Match = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1]).replace(/^["']|["']$/g, '');
+    } catch {
+      return utf8Match[1].replace(/^["']|["']$/g, '');
+    }
+  }
+
+  const classicMatch = disposition.match(/filename="?([^"]+)"?/i);
+  return classicMatch?.[1]?.trim() || fallback;
+};
 
 const normalizeDocumentTypes = (items: any[] | undefined): DocumentType[] => {
   if (!Array.isArray(items)) return [];
@@ -71,11 +91,16 @@ const normalizeDocumentItem = (item: any): PersonDocumentListItem => ({
     item.student?.studentCode ??
     item.student?.codeNumber ??
     null,
+  studentName: item.studentName ?? item.student?.fullName ?? null,
+  studentCurp: item.studentCurp ?? item.student?.curp ?? null,
   employeeCode:
     item.employeeCode ??
     item.staff?.employeeCode ??
     item.staff?.paymentUniqueKey ??
     null,
+  staffName: item.staffName ?? item.staff?.fullName ?? null,
+  createdByName: item.createdByName ?? item.createdBy?.name ?? null,
+  updatedByName: item.updatedByName ?? item.updatedBy?.name ?? null,
 });
 
 const normalizeDocumentDetail = (item: any): DocumentDetail => ({
@@ -88,9 +113,15 @@ const normalizeDocumentDetail = (item: any): DocumentDetail => ({
     null,
   personCurp: item.personCurp ?? item.person?.curp ?? null,
   studentName: item.studentName ?? item.student?.fullName ?? null,
+  studentCurp: item.studentCurp ?? item.student?.curp ?? null,
   staffName: item.staffName ?? item.staff?.fullName ?? null,
   uploadedBy: item.uploadedBy ?? item.createdByName ?? item.createdBy ?? null,
   createdBy: item.createdBy ?? null,
+  createdByName: item.createdByName ?? item.createdBy?.name ?? null,
+  updatedBy: item.updatedBy ?? null,
+  updatedByName: item.updatedByName ?? item.updatedBy?.name ?? null,
+  createdAt: item.createdAt ?? null,
+  updatedAt: item.updatedAt ?? null,
 });
 
 export const documentService = {
@@ -180,6 +211,44 @@ export const documentService = {
     const payload =
       'data' in response.data ? response.data.data : response.data;
     return normalizeDocumentDetail(payload);
+  },
+
+  async downloadFile(id: number): Promise<DocumentFilePayload> {
+    try {
+      const response = await apiClient.get<Blob>(`/documents/${id}/file`, {
+        responseType: 'blob',
+      });
+
+      return {
+        blob: response.data,
+        mimeType: String(
+          response.headers['content-type'] ||
+            response.data.type ||
+            'application/octet-stream',
+        ),
+        fileName: getFileNameFromDisposition(
+          String(response.headers['content-disposition'] || ''),
+          `documento-${id}`,
+        ),
+      };
+    } catch (error: any) {
+      const blob = error?.response?.data;
+      const contentType = error?.response?.headers?.['content-type'];
+
+      if (blob instanceof Blob && String(contentType).includes('json')) {
+        const text = await blob.text();
+        const parsed = JSON.parse(text);
+        throw {
+          ...error,
+          response: {
+            ...error.response,
+            data: parsed,
+          },
+        };
+      }
+
+      throw error;
+    }
   },
 
   async updateMetadata(

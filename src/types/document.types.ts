@@ -16,16 +16,33 @@ export interface PersonDocumentListItem {
   deliveryDate?: string | null;
   notes?: string | null;
   studentCode?: string | null;
+  studentName?: string | null;
+  studentCurp?: string | null;
   employeeCode?: string | null;
+  staffName?: string | null;
+  createdByName?: string | null;
+  updatedByName?: string | null;
 }
 
 export interface DocumentDetail extends PersonDocumentListItem {
   personName?: string | null;
   personCurp?: string | null;
   studentName?: string | null;
+  studentCurp?: string | null;
   staffName?: string | null;
   uploadedBy?: string | null;
   createdBy?: string | null;
+  createdByName?: string | null;
+  updatedBy?: string | null;
+  updatedByName?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+}
+
+export interface DocumentFilePayload {
+  blob: Blob;
+  mimeType: string;
+  fileName: string;
 }
 
 export interface UpdateDocumentMetadataDto {

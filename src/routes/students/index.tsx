@@ -119,7 +119,7 @@ const relatedModules = [
     icon: 'school' as const,
     tone: 'gray' as const,
     badge: m.relatedModules.academicBackground.badge,
-    disabled: true,
+    disabled: false,
   },
 ];
 

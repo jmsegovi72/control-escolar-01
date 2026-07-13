@@ -16,6 +16,7 @@ import {
   IconDownload,
   IconEye,
   IconEyeOff,
+  IconFileText,
   IconFilter,
   IconGenderFemale,
   IconGenderMale,
@@ -88,6 +89,7 @@ export const iconMap: Record<IconIntent, IconDefinition> = {
       danger: IconTrash,
     },
   },
+  document: { default: IconFileText },
   download: { default: IconDownload },
   edit: {
     default: IconPencil,

@@ -7,7 +7,7 @@ import {
   useVisibleTask$,
 } from '@builder.io/qwik';
 import type { DocumentHead } from '@builder.io/qwik-city';
-import { useNavigate } from '@builder.io/qwik-city';
+import { useLocation, useNavigate } from '@builder.io/qwik-city';
 
 import { AuthenticatedShell } from '~/components/layout/AuthenticatedShell/AuthenticatedShell';
 import { appConfig } from '~/config/app.config';
@@ -102,6 +102,7 @@ const formatBytes = (size: number): string => {
 
 export default component$(() => {
   const nav = useNavigate();
+  const location = useLocation();
 
   const personQuery = useSignal('');
   const personResults = useSignal<PersonListItem[]>([]);
@@ -160,13 +161,39 @@ export default component$(() => {
     }
   });
 
-  useVisibleTask$(({ track }) => {
+  useVisibleTask$(async ({ track }) => {
+    const personIdParam = track(() =>
+      location.url.searchParams.get('personId'),
+    );
     track(() => selectedPerson.value?.id);
 
-    if (documentTypes.value.length > 0) {
+    if (documentTypes.value.length === 0) {
+      await loadDocumentTypes$();
+    }
+
+    if (!personIdParam || selectedPerson.value) {
       return;
     }
-    loadDocumentTypes$();
+
+    try {
+      const person = await personService.findOne(Number(personIdParam));
+      selectedPerson.value = {
+        id: person.id,
+        fullName: person.fullName,
+        firstName: person.firstName,
+        firstLastName: person.firstLastName,
+        secondLastName: person.secondLastName,
+        curp: person.curp,
+        gender: person.gender,
+        photoUrl: person.photoUrl,
+        phone: person.phone,
+        personalEmail: person.personalEmail,
+      };
+      personQuery.value = '';
+      personResults.value = [];
+    } catch {
+      selectedPerson.value = null;
+    }
   });
 
   useTask$(async ({ track }) => {
